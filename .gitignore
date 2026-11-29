@@ -6,3 +6,4 @@ src/**/obj/
 *.user
 release/
 .DS_Store
+thunderstore/dist/

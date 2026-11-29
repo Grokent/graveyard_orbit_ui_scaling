@@ -10,7 +10,7 @@ namespace GraveyardOrbit.UIScaling
     {
         public const string PluginGuid = "agentbox.graveyardorbit.uiscaling";
         public const string PluginName = "Graveyard Orbit UI Scaling";
-        public const string PluginVersion = "0.1.0";
+        public const string PluginVersion = "0.1.1";
 
         internal static ManualLogSource Log;
 
@@ -26,6 +26,7 @@ namespace GraveyardOrbit.UIScaling
             try
             {
                 _harmony.PatchAll(typeof(UIScalingPlugin).Assembly);
+                ShipyardScalePatches.Apply(_harmony);
                 // Do not touch Resources here: plugin Awake runs before Unity's
                 // resource system is ready. GameSettings.ApplyAll and the
                 // UIDocument/CanvasScaler hooks apply the scale once the game
@@ -41,6 +42,12 @@ namespace GraveyardOrbit.UIScaling
 
         private void Update()
         {
+            if (UiScale.PendingApply)
+            {
+                UiScale.PendingApply = false;
+                UiScale.ApplyAll();
+            }
+
             float now = UnityEngine.Time.unscaledTime;
             if (now < _nextScan) return;
             _nextScan = now + 0.5f;

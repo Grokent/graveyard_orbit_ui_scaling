@@ -33,6 +33,29 @@ namespace GraveyardOrbit.UIScaling
 
         internal static float Factor => Current / 100f;
 
+        /// <summary>
+        /// Set when a screen has just rebuilt part of its tree and the next
+        /// Update must rescale once more (new elements can resolve their font
+        /// sizes a frame after they are inserted).
+        /// </summary>
+        internal static bool PendingApply;
+
+        internal static void RequestApply()
+        {
+            if (!Mathf.Approximately(Factor, 1f)) PendingApply = true;
+        }
+
+        /// <summary>
+        /// Scales one document/screen subtree immediately instead of waiting
+        /// for the periodic sweep. Used by rebuild hooks so freshly created
+        /// text never renders at the base size.
+        /// </summary>
+        internal static void ApplyTree(VisualElement root)
+        {
+            if (root == null) return;
+            ScaleTree(root, Factor);
+        }
+
         internal static int Index
         {
             get

@@ -24,7 +24,7 @@ You only need the release zip — no compiler, no setup, no separate Linux build
    That opens the game folder (the one containing `GraveyardOrbit.exe`).
 3. Download the latest release zip from
    **[Releases](https://github.com/Grokent/graveyard_orbit_ui_scaling/releases/latest)**
-   (asset `GraveyardOrbit-UI-Scaling-0.1.0.zip`).
+   (asset `GraveyardOrbit-UI-Scaling-0.1.1.zip`).
 4. Extract **everything** from the zip into the game folder that opened in step 2.
    It only adds files (`winhttp.dll`, `doorstop_config.ini`,
    `.doorstop_version`, `changelog.txt`, `BepInEx/`); nothing in the original
@@ -85,7 +85,7 @@ Requires a legitimate copy of the game, plus `unzip`, `curl` and Python 3.
 ./setup.sh      # project-local .NET SDK + BepInEx compile references
 ./build.sh      # builds the plugin
 ./deploy.sh     # additively installs BepInEx and copies the plugin
-./package.sh    # rebuilds release/GraveyardOrbit-UI-Scaling-0.1.0.zip
+./package.sh    # rebuilds release/GraveyardOrbit-UI-Scaling-0.1.1.zip
 ```
 
 Set `GAME_DIR` if the game is not in the default Steam library. Everything is

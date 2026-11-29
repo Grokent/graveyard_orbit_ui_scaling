@@ -3,12 +3,12 @@
 # payload: extract the zip into the Graveyard Orbit game folder.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-VERSION="0.1.0"
+VERSION="0.1.1"
 OUT="$ROOT/release"
 STAGE="$OUT/stage"
 ZIP="$OUT/GraveyardOrbit-UI-Scaling-$VERSION.zip"
 DLL="$ROOT/src/GraveyardOrbit.UIScaling/bin/Release/GraveyardOrbit.UIScaling.dll"
-BEP_ZIP="$ROOT/tools/BepInEx_win_x64_5.4.23.6.zip"
+BEP_ZIP="$ROOT/tools/BepInEx_win_x64_5.4.23.5.zip"
 
 [[ -f "$DLL" ]] || { echo "Build the plugin first: ./build.sh" >&2; exit 1; }
 [[ -f "$BEP_ZIP" ]] || { echo "Missing $BEP_ZIP (run ./setup.sh)." >&2; exit 1; }
